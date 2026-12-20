@@ -1,0 +1,53 @@
+{
+  "engine": "chromium",
+  "passed": true,
+  "cases": [
+    {
+      "name": "unknown",
+      "pass": true
+    },
+    {
+      "name": "fallback outside Host ids",
+      "pass": true
+    },
+    {
+      "name": "archived",
+      "pass": true
+    },
+    {
+      "name": "old queued nonce cannot select after rebind",
+      "pass": true
+    },
+    {
+      "name": "native hide cancellation prevents later catalogue opening",
+      "pass": true
+    },
+    {
+      "name": "wait for real workspace archive baseline before opening",
+      "pass": true
+    },
+    {
+      "name": "confirmed real rc2 selection closes drawer once and retains draft",
+      "pass": true
+    },
+    {
+      "name": "already current confirmed selection closes drawer without replaying retain",
+      "pass": true
+    },
+    {
+      "name": "stale incoming native nonce is rejected",
+      "pass": true
+    }
+  ],
+  "sourceHashes": {
+    "app/src/main/assets/app-integration/client.js": "268c48702fc790e249b3a82feee0a096c8fdc5e8380d5552f17f31befe6e4403",
+    "app/src/main/assets/web-integration/page.js": "ac2e7b92b5bf55a001340edc4092e086fd06eafe74a826b1f68d8bf4e560cad0",
+    "app/src/main/assets/builtin-plugins/dsh-web-mobile/lib/client.js": "15f981d4a30612439b14580209462d5f07da77153cdd08834440b55a1b9f26c1",
+    "<local-workspace>/runtime/node_modules/@deepseek-ai/dsh-client-ui-workspace/lib/client.js": "72586b2d0f3f15abe8565846eea854ba69efc78662b6bbc2f05e1b385b3340ce",
+    "tools/rc1-browser-fixture.mjs": "30c9e7176ce79a154e6c3a0902a586f9e0215569be3fb03ea597e2fd96fa5242",
+    "tools/test-mobile-native-route.mjs": "9ae00fd8d28cc44cc91a0540f9dcce5ab6f26d5af587dd01ded33ae7496a930c"
+  },
+  "scope": "Real locked rc2 UiWorkspaceService.openSession/replaceMain and snapshot store; current mobile drawer close and production native route JS; synthetic catalogue/reference transport",
+  "deviceAcceptance": false,
+  "liveModelRequests": false
+}

@@ -1,0 +1,7 @@
+# DSHA 0.3.0-20261216.0755-dsh0.3.0-rc.2 / build359
+
+- DSH integrado atualizado de 0.2.2-rc.1 para 0.3.0-rc.2; 61 patches ativos de runtime e patches specialized reancorados em rc.2, com host manifest de 255 itens.
+- Runtime Node fixado: Node 24.22.3 bloqueado, com portões de runtime Node, disposição de instalação, selo de preparação e portão de resumo de bytes-fonte do APK.
+- Adaptações rc.2: autenticação da ponte, admissão do WebServer, notificações de tarefas, status-overlay, launch-target, fs-search-scope, conversation-stop, profile-settings, RuntimeTrial etc.; plugins integrados e mcp-version-negotiation adaptados; novo patch user-only skill approval.
+- Corrigido o contrato de gravação das configurações LAN na preparação inicial do ambiente: `RuntimeTools` agora aceita apenas o `0.3.0-rc.2` embutido e exige os cinco pontos de ancoragem do contrato; `DshVersionPolicy` passou a reconhecer rc.2, evitando falhas `LAN_SETTINGS_VERSION` por divergência de versão ou âncoras.
+- **Não verificado / não aceite; pré-lançamento assinado de teste local**: a verificação completa do arquivo real de runtime rc.2 e das fixtures, a compatibilidade de dados entre versões e o recovery antigo ainda estão incompletas; o APK foi compilado localmente com `verifyWebLanguages` ignorado por faltarem textos rc.2 em quatro idiomas, e a aceitação em dispositivo ainda está pendente. Este pacote não é um lançamento oficial e não passou na aceitação completa.

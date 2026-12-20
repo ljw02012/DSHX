@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-settings/lib/client.js",
+  "sourceSha256": "ebf76f56c79225a3bf484345305ee042f89ed13edd73cc76f8b16766628a17e6",
+  "requiredAnchors": [
+    "const ownedOps=structuredClone(ops);",
+    "const response=await this.ctx.remote.settings.mutate(this.spec.namespace,ownedOps,revision);",
+    "const response=await this.ctx.remote.settings.describe();",
+    "const inject=[`remote`,`remote.settings`];",
+    "exports.inject=inject;"
+  ],
+  "forbiddenAnchors": [
+    "const persistence = ctx.remote.$host.isLoopback ? \"host\" : \"memory\";",
+    "const persistence = \"host\"; // DSHA patch: LAN 代理场景强制 host 持久化"
+  ],
+  "reason": "Upstream Host describe mirror and revision-fenced settings.mutate persist writes for local and LAN clients; the former loopback-only client memory store no longer exists."
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-conversation/lib/client.js",
+  "retired": true,
+  "reason": "Upstream replaced claim text styling with atomic CommandChipNode. Do not reapply the retired splitText/TOKEN_STYLE transform.",
+  "sourceSha256": "6bc8a50d7032c42eca5ba2b16b73777a5cf3624fb1586ee1b98f0df95b623d53",
+  "patches": []
+}

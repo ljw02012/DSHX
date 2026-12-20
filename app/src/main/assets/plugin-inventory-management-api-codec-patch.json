@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-api-remotes/lib/client.js",
+  "sourceSha256": "c08291a78f53cab745658dca93905ff1bdcc75c360d7ca57612764a35b566841",
+  "patches": [
+    {
+      "before": "createTypertRemoteInfo({package:`@deepseek-ai/dsh-host-plugin-inventory`,methods:{",
+      "after": "createTypertRemoteInfo({package:`@deepseek-ai/dsh-host-plugin-inventory`,methods:{\n// DSHA_PLUGIN_MANAGEMENT_API_CODEC_V1\n'pluginInventory/management': { service: 'pluginInventory', description: 'Read only the current management Service capability. This does not prove activation or mutation completion; list retains full diagnostics.', invocation: { kind: 'direct' }, parameters: [], result: { mode: 'strict', typeSymbol: '@deepseek-ai/dsh-host-plugin-inventory#ManagementCapability', create: () => zod.z.object({ managementAvailable: zod.z.boolean().readonly() }), description: 'Live presence of the current pluginManager Service.' } },\n"
+    }
+  ],
+  "packageIntegrity": "sha512-zndIbr+cqEKDgXrM77zraz2pT/9i3X9g/gODE5muTL3KrqNeTKEPNElCOyaa3Flhcmrw7/uN5Z4ro9hGZNvjqg=="
+}

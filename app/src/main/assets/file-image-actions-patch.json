@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-file-actions/lib/client.js",
+  "sourceSha256": "eca54b3f63b556c8bfdeafa4c55ff5fffb4f3e440cc127759311be4fffda1e12",
+  "packageIntegrity": "sha512-NNBjutNdImIH+AKJT1Hl96IdavW1OPkK2inm76Sjo3lbYPIHsCzHwXDdg8QgyFdU8G/bCf/6ZyRFkywfnXhuGA==",
+  "patches": [
+    {
+      "before": "target=>{const{sessionId,path}=target;const name=target.name??path?.split(/[\\\\/]/u).pop();const mediaType=target.mediaType||src_default.getType(name??target.url)||void 0;const source={...target,...name===void 0?{}:{name},...mediaType===void 0?{}:{mediaType},...path===void 0||sessionId===void 0?{}:{read:read(sessionId,path,mediaType??``,`Original image unavailable`)}};return[",
+      "after": "target=>{const{sessionId,path}=target;const name=target.name??path?.split(/[\\\\/]/u).pop();const mediaType=target.mediaType||src_default.getType(name??target.url)||void 0;const source={...target,...name===void 0?{}:{name},...mediaType===void 0?{}:{mediaType},...path===void 0||sessionId===void 0?{}:{read:read(sessionId,path,mediaType??``,`Original image unavailable`)}};return[/* DSHA_IMAGE_GALLERY_MENU_V1: Android only. The native bridge saves the original same-origin Blob to the system gallery. */...typeof window.DSHA?.saveImage===`function`&&typeof window.DSHAFileTransfer?.imageMenu===`function`&&typeof source.url===`string`&&source.url.startsWith(`blob:`+location.origin+`/`)?[{id:`dsha.saveToGallery`,icon:{key:`file-actions.save`},failureLabel:t(`menu.saveFailed`),label:document.documentElement.lang?.startsWith(`zh`)?`保存到相册`:`Save to gallery`,run:()=>{if(!window.DSHAFileTransfer?.imageMenu(source.url,source.name))throw new Error(`Gallery save unavailable`)}}]:[],"
+    }
+  ]
+}

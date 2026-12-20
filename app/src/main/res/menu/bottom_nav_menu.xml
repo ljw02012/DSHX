@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DSHX navigation order: workbench -> extensions -> terminal action -> preferences. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_launch"
+        android:icon="@drawable/ic_launch"
+        android:title="@string/ui_m0005" />
+    <item
+        android:id="@+id/nav_plugins"
+        android:icon="@drawable/ic_plugins"
+        android:title="@string/ui_m0016" />
+    <item
+        android:id="@+id/nav_terminal"
+        android:icon="@drawable/ic_terminal"
+        android:title="@string/ui_m0021" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/ui_m0023" />
+</menu>

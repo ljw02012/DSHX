@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "versionCode": 366,
+  "versionName": "0.3.6-20261220.1726-dsh0.3.0-rc.4",
+  "packageName": "io.github.sunsetrne.dsha",
+  "certificateSha256": "a4b0413c67fa46dd30dc7e2bce3ad56151ed8bfde2a3315fff685baf786b5d5d",
+  "schemes": [
+    "v1",
+    "v2",
+    "v3"
+  ]
+}

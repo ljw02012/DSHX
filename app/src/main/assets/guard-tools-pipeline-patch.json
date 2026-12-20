@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-tools/lib/shared-DQyaYz78.js",
+  "patches": [
+    {
+      "before": "import { HarnessError, createToolResultMessage } from \"@deepseek-ai/dsh-llm\";",
+      "after": "import { captureExecution, prepareOperation, verifyGlobalConsent, verifyDispatch } from \"dsha-destructive-policy\"; // DSHA_REQUIRED_POLICY_V1\nimport { HarnessError, createToolResultMessage } from \"@deepseek-ai/dsh-llm\";"
+    },
+    {
+      "before": "\t\tthis.deferredContexts.set(execution, deferredContexts);",
+      "after": "\t\t\tObject.defineProperties(execution, Object.fromEntries([\"name\", \"arguments\", \"token\", \"callId\", \"rootCallId\", \"agent\", \"parent\", \"toolSet\"].map(key => [key, { value: execution[key], writable: false, configurable: false, enumerable: true }])));\n\t\t\tcaptureExecution(this.tools, execution, visible);\n\t\tthis.deferredContexts.set(execution, deferredContexts);"
+    },
+    {
+      "before": "\t\t\tconst denial = decision.kind === \"allow\" ? this.tools.checkGuards(exec) : decision;",
+      "after": "\t\t\tif (decision.kind === \"allow\") await prepareOperation(this.tools, exec);\n\t\t\tconst denial = decision.kind === \"allow\" ? this.tools.checkGuards(exec) : decision;"
+    },
+    {
+      "before": "\t\t\tconst tool = this.capturedDefinition(exec);\n\t\t\tstate.bodyInvoked = true;",
+      "after": "\t\t\tawait verifyGlobalConsent(exec);\n\t\t\tconst tool = this.capturedDefinition(exec);\n\t\t\tverifyDispatch(this.tools, exec, tool);\n\t\t\tstate.bodyInvoked = true;"
+    }
+  ],
+  "sourceSha256": "163e5775bcdec353b2a5065e8adcb2f2fdcc24cb9b1c65c852693f2c73fe77a8",
+  "packageIntegrity": "sha512-EuEe1gULlq9SfKAmFnptEJ/XCBTDZLmMrtNjieQIzexnk/v3LCZTaerfArYh/g69/qoJ0yil8FR9OP7oGY6HLQ=="
+}

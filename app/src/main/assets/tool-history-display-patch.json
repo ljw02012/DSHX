@@ -1,0 +1,13 @@
+{
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-tool/lib/client.js",
+  "packageVersion": "0.3.0-rc.4",
+  "sourceSha256": "78c5e5c1f59a3f6fa4110274d3a1c2a38f42e29fac8f98a5a1663da64d98da50",
+  "packageIntegrity": "sha512-44YMGnEDHptKBTpKpONrSeo96EiObdQDvEROu1e2/4Nz0TqlUbiv1/4gI7rb87JXCVU7taIv5qm9wCX/o1/5iw==",
+  "patches": [
+    {
+      "before": "function callName(call){return call.phase===`result`?call.block.call?.name??``:call.block.name}",
+      "after": "function callName(call){const name=call.phase===`result`?call.block.call?.name??``:call.block.name;const id=call.block.callId;return typeof name===`string`&&name.trim()&&typeof id===`string`&&id.trim()?name:`DSHA_INVALID_TOOL_CALL (read only)`}"
+    }
+  ]
+}

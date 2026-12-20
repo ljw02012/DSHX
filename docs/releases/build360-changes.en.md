@@ -1,0 +1,8 @@
+# DSHA 0.3.0-20261220.1043-dsh0.3.0-rc.4 / build360
+
+- Bundled DSH upgraded from `0.3.0-rc.2` to `0.3.0-rc.4`: all 131 dependencies in `tools/dsh-runtime` and `package-lock.json` were synced; all 61 active runtime patches and specialized patches had their version pins and `packageIntegrity` updated for rc.4, and `dsh-runtime.bin` was rebuilt (207,711,884 B, SHA-256 `4c6f3fe4…`).
+- Version contract sync: `Constants.DSH_VERSION`, `DshVersionPolicy` (rc.4 at rank 5), the `RuntimeTools` LAN settings contract, `lan-settings-upstream-contract.json`, `runtime-descriptor.json` (rc.2 added to dataRead, runtimeId `5c0879c4…`) and `managed-package-proofs.json`.
+- Data compatibility: the storage, session and settings core reader modules of rc.2 and rc.4 are byte-identical; only forward reading of `dsh-0.3.0-rc.2` is declared, with no older-version or rollback edge.
+- Version and docs: `versionCode 360` / `0.3.0-20261220.1043-dsh0.3.0-rc.4`; README, BUILD, AGENTS, CHANGELOG and the ten-language notes were updated.
+- **Not verified / not accepted**: the Linux arm64 runtime archive, managed proofs and descriptor were validated locally; Gradle/JUnit, full host tests, device overwrite upgrade and legacy recovery were not run. The existing `fixed-inputs-20261105e` bundle still carries the old runtime and must be rebuilt and uploaded with the new `dsh-runtime.bin` before CI release.
+- **Local build**: the unsigned Gradle `assembleStandardRelease` build completed locally, followed by a local-test-certificate v1/v2/v3 signature, 16KB zipalign and APK asset verification (package `dsh.android.client`, versionCode 360); device overwrite upgrade and the full unit suite are still not run.

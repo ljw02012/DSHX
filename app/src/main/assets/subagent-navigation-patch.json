@@ -1,0 +1,24 @@
+{
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-subagent/lib/client.js",
+  "patches": [
+    {
+      "before": "onPointerEnter:event=>{hoverIn(event.pointerType)},onClick:",
+      "after": "\"data-dsha-lineage-trigger\":true,onPointerEnter:event=>{hoverIn(event.pointerType)},onClick:"
+    },
+    {
+      "before": "const hoverIn=pointerType=>{if(pointerType===`touch`)return;",
+      "after": "const hoverIn=pointerType=>{if(pointerType===`touch`||window.matchMedia(\"(pointer: coarse)\").matches)return;"
+    },
+    {
+      "before": "const hoverOut=(0,react.useCallback)(()=>{cancelHover();if(open!==`hover`)return;",
+      "after": "const hoverOut=(0,react.useCallback)(()=>{if(window.matchMedia(\"(pointer: coarse)\").matches)return;cancelHover();if(open!==`hover`)return;"
+    },
+    {
+      "before": "className:SubagentCatalog_module_css_default.menu,",
+      "after": "className:SubagentCatalog_module_css_default.menu+\" dsha-lineage-menu\","
+    }
+  ],
+  "sourceSha256": "c74975ea11f7295de71c5e1484f4c23aa302e7299b7b051902eb47dd02e35fac",
+  "packageIntegrity": "sha512-gAW10Mr1sL24I81hnmoF4XfUhFe2Hg1MPdXYJ5In2yNGNI9xysCOiyvfowz/HPAwAKkjQ0DXnYVdcDg6WXwZCw=="
+}

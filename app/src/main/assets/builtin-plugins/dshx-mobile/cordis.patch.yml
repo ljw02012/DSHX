@@ -1,0 +1,4 @@
+# DSHX mobile adaptation: one client-facing plugin row, written for DSHX.
+- insert:
+    - id: dshx-mobile
+      name: 'dshx-mobile'

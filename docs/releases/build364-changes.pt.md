@@ -1,0 +1,8 @@
+# DSHX 0.3.4-20261220.1455-dsh0.3.0-rc.4 / build364
+
+- Plugin móvel reescrito: removido o `dsh-web-mobile` de terceiros embutido no DSHA (cliente de ~847KB e rotas/compressão/APIs de arquivo) e o registro antigo no profile; adicionado o plugin leve `dshx-mobile` escrito pela DSHX. Na atualização o script de registro remove `dsh-web-mobile` de profile bundles/dependencies/node_modules para evitar carregar os dois.
+- Nova adaptação móvel: coluna única e gaveta arredondada em telas estreitas/toque (fundo, áreas seguras, painel direito de arquivos/pré-visualização em tela cheia); `visualViewport` mantém a altura visível e trava a rolagem da página para o teclado não empurrar o compositor; Enter no toque quebra linha e o botão envia; selecionar/criar sessão fecha a gaveta; Esc fecha; campos 16px; botão de anexo da DSHX aciona o seletor de arquivos do host.
+- Página Sobre reescrita: hierarquia de cartões MD3 Expressive (marca + informações + projeto/licença) com destaque ao autor **aaa67**, mostrando pacote/versão/DSH/arquitetura/licença; diálogo Sobre também mostra autor; apenas repositório GitHub e Issues — QQ removido.
+- Ajuste da abertura: adiciona selo cápsula `MD3 EXPRESSIVE` com entrada escalonada sobre o ícone DSHX com mola, marca DSHX em negrito e slogan; mantém 800ms mínimo e saída 450ms.
+- Eficiência e tamanho: remove o cliente grande e rotas extras do plugin antigo, mantendo apenas um plugin pequeno guiado por eventos/observadores; o mesmo `com.dshx.android` atualiza build362/363 preservando dados.
+- Versão: versionCode 364 / `0.3.4-20261220.1455-dsh0.3.0-rc.4`. **Não verificado / não aceito**: interações móveis no aparelho e suíte completa não foram executadas; assinatura local de teste não é oficial.

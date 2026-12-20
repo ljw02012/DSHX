@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  夜间外壳 token：与 values/shell_ui.xml 一一对应。
+  颜色取自设计源 .app(dark) + refinement.css 的夜间覆盖；
+  尺寸与日间相同，仍集中写在这里，避免同名资源只落在单边配置而漏改。
+-->
+<resources>
+    <!-- 画布与层级 -->
+    <color name="shell_line">#1E68E8F2</color>
+    <color name="shell_line_strong">#3068E8F2</color>
+
+    <!-- 文字 -->
+    <color name="shell_text">#E8F6FA</color>
+    <color name="shell_text_secondary">#A7C0C9</color>
+    <color name="shell_text_muted">#8099A3</color>
+
+    <!-- 强调与状态 -->
+    <!-- 进度条流光叠层：夜间 16% 白，避免在深底上发糊。 -->
+    <color name="shell_sheen">#29FFFFFF</color>
+    <color name="shell_good">#93CCAF</color>
+    <color name="shell_warn">#E4BE83</color>
+    <color name="shell_bad">#EEA3A6</color>
+    <!-- 状态软底：夜间同样只作浅色背景，不与正文文字混用。 -->
+    <color name="shell_good_soft">#1493CCAF</color>
+    <color name="shell_warn_soft">#14E4BE83</color>
+    <color name="shell_bad_soft">#14EEA3A6</color>
+
+    <!-- 手机胶囊导航 -->
+    <dimen name="shell_nav_height">80dp</dimen>
+    <dimen name="shell_nav_margin_horizontal">0dp</dimen>
+    <dimen name="shell_nav_margin_bottom">0dp</dimen>
+    <dimen name="shell_nav_icon_size">24dp</dimen>
+    <dimen name="shell_nav_label">12sp</dimen>
+    <dimen name="shell_nav_item_padding_top">12dp</dimen>
+    <dimen name="shell_nav_item_padding_bottom">12dp</dimen>
+
+    <!-- 顶栏 -->
+    <dimen name="shell_header_min_height">64dp</dimen>
+    <dimen name="shell_brand_size">40dp</dimen>
+    <dimen name="shell_brand_icon_size">20dp</dimen>
+    <dimen name="shell_title_text">20sp</dimen>
+    <dimen name="shell_context_text">12sp</dimen>
+
+    <!-- 平板左栏 -->
+    <dimen name="shell_rail_width">80dp</dimen>
+    <dimen name="shell_rail_padding_horizontal">7dp</dimen>
+    <dimen name="shell_rail_item_width">56dp</dimen>
+    <dimen name="shell_rail_item_height">64dp</dimen>
+    <dimen name="shell_rail_item_gap">8dp</dimen>
+    <dimen name="shell_rail_icon_size">22dp</dimen>
+    <dimen name="shell_rail_label">10sp</dimen>
+    <dimen name="shell_rail_foot">8sp</dimen>
+</resources>

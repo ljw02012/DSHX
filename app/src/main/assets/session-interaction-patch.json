@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "patches": [
+    {
+      "before": "function SearchResultItem({result,currentId,onOpen,onUnarchive,useSessionAccess,t}){",
+      "after": "\n        // DSHA_SESSION_INTERACTION_V4：有效单击打开，保留实际输入类型与取消边界。\n        const dshaSessionSelection = createDshaSessionSelection();\n        function useDshaPickedSession(currentId, rowId) {\n            return (0, react.useSyncExternalStore)((listener) => dshaSessionSelection.subscribe(listener, currentId, rowId),\n                () => dshaSessionSelection.selected(currentId, rowId), () => dshaSessionSelection.selected(currentId, rowId));\n        }\n        function dshaSessionClick(event, id, currentId, onOpen) {\n            dshaSessionSelection.click(event, id, currentId, () => {\n                const focused = document.activeElement;\n                if (focused instanceof HTMLElement && focused.closest('[data-composer-input]')) focused.blur();\n                onOpen(id);\n                document.dispatchEvent(new CustomEvent('dsha-session-open', { detail: { id } }));\n            });\n        }\n\t\tfunction SearchResultItem({ result, currentId, onOpen, onUnarchive, useSessionAccess, t }) {",
+      "prependAsset": "web-integration/session-interaction.js"
+    },
+    {
+      "before": "const selected=result.id===currentId;",
+      "after": "const selected=useDshaPickedSession(currentId,result.id);"
+    },
+    {
+      "before": "const selected=node.id===currentId;",
+      "after": "const selected=useDshaPickedSession(currentId,node.id);"
+    },
+    {
+      "before": "onClick:()=>{onOpen(result.id)},",
+      "after": "\t\t\t\t\"data-dsha-session-select\": result.id,\n\t\t\t\t\"aria-description\": [t(\"row.selectHint\"), result.archived ? t(\"toast.archivedNotOpenable\") : \"\"].filter(Boolean).join(\". \"),\n                tabIndex: 0,\n                onKeyDown: (event) => { if (event.target === event.currentTarget && (event.key === \"Enter\" || event.key === \" \")) { event.preventDefault(); if (!event.repeat) dshaSessionClick({detail:0}, result.id, currentId, onOpen); } },\n\t\t\t\tstyle: { touchAction: \"manipulation\" },\n\t\t\t\tonPointerDown: (event) => dshaSessionSelection.pointerDown(event, result.id, currentId),\n                    onPointerMove: (event) => dshaSessionSelection.pointerMove(event, result.id, currentId),\n                    onPointerCancel: (event) => dshaSessionSelection.pointerCancel(event, result.id, currentId),\n                    onContextMenu: (event) => dshaSessionSelection.pointerCancel(event, result.id, currentId),\n                    onClick: (event) => dshaSessionClick(event, result.id, currentId, onOpen),"
+    },
+    {
+      "before": "onClick:()=>{onOpen(node.id)},",
+      "after": "\t\t\t\t\t\"data-dsha-session-select\": node.id,\n\t\t\t\t\t\"aria-description\": [t(\"row.selectHint\"), node.archived ? t(\"toast.archivedNotOpenable\") : \"\"].filter(Boolean).join(\". \"),\n\t\t\t\t\tstyle: { touchAction: \"manipulation\" },\n\t\t\t\t\tonPointerDown: (event) => dshaSessionSelection.pointerDown(event, node.id, currentId),\n                    onPointerMove: (event) => dshaSessionSelection.pointerMove(event, node.id, currentId),\n                    onPointerCancel: (event) => dshaSessionSelection.pointerCancel(event, node.id, currentId),\n                    onClick: (event) => dshaSessionClick(event, node.id, currentId, onOpen),"
+    },
+    {
+      "before": "\"row.archived\":`已归档`,",
+      "after": "\"row.archived\":`已归档`,\"row.selectHint\":`单击或轻触打开；Enter 或空格打开`,"
+    },
+    {
+      "before": "\"row.archived\":`Archived`,",
+      "after": "\"row.archived\":`Archived`,\"row.selectHint\":`Click or tap to open. Enter or Space opens.`,"
+    },
+    {
+      "before": "onDragStart:!draggable?void 0:e=>{",
+      "after": "onDragStart:!draggable?void 0:e=>{dshaSessionSelection.pointerCancel(e, node.id, currentId);"
+    },
+    {
+      "before": "{onKeyDown:event=>{if(event.target!==event.currentTarget||event.key!==`Enter`&&event.key!==` `)return;if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;event.preventDefault();onOpen(node.id)}}",
+      "after": "{\n\tonContextMenu: (event) => dshaSessionSelection.pointerCancel(event, node.id, currentId),\n\tonKeyDown: (event) => {\n\t\tif (event.target !== event.currentTarget || event.key !== \"Enter\" && event.key !== \" \") return;\n\t\tif (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;\n\t\tevent.preventDefault();\n\t\tif (!event.repeat) dshaSessionClick({ detail: 0 }, node.id, currentId, onOpen);\n\t}\n}"
+    }
+  ],
+  "module": "@deepseek-ai/dsh-client-ui-workspace/lib/client.js",
+  "sourceSha256": "72586b2d0f3f15abe8565846eea854ba69efc78662b6bbc2f05e1b385b3340ce",
+  "packageIntegrity": "sha512-EPnQSugqwQuB3qxr6JiNR1szMQ7orSQqsGPJa/VvUM/439EX4+dMT+RwniBJ5xCy4d+81/g36Hn7TpIzNrw+9A=="
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-conversation/lib/client.js",
+  "patches": [
+    {
+      "before": "disabled:!running,",
+      "after": "disabled:false,"
+    },
+    {
+      "before": "const steerHint=running?void 0:t(`queue.steer.unavailable`);",
+      "after": "const steerHint=void 0;"
+    },
+    {
+      "before": "\"aria-label\":t(`queue.steer`),title:steerHint,disabled:busy!==null||!running,",
+      "after": "\"aria-label\":t(`queue.steer`),title:steerHint,disabled:busy!==null,"
+    }
+  ],
+  "sourceSha256": "6bc8a50d7032c42eca5ba2b16b73777a5cf3624fb1586ee1b98f0df95b623d53",
+  "packageIntegrity": "sha512-ioeslUNMnaKn11gzs2BeOJ6dgpJAL/u3nokV9+FpzUG5dcFBEV6jvC5Z1m9VX0k+mQ1kCn5/2o2K3EvpNBmcyw=="
+}

@@ -1,0 +1,19 @@
+{
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-mcp-client/lib/index.js",
+  "description": "DSH 0.3.0-rc.4 的 stdio 服务可显式选 legacy，正式连接与 probe 使用相同模式；默认 auto 不变，2025 服务不再先启动 server/discover 兄弟进程。",
+  "patches": [
+    {
+      "before": "\t\t\tversionNegotiation: { mode: \"auto\" },\n",
+      "after": "\t\t\t// DSHA_MCP_VERSION_NEGOTIATION_V1：显式选择 legacy 时跳过 stdio discover 子进程；默认 auto 不变。\n\t\t\tversionNegotiation: { mode: config.versionNegotiation === \"legacy\" ? \"legacy\" : \"auto\" },\n"
+    },
+    {
+      "before": "\targs: z.array(String).default([]),\n",
+      "after": "\targs: z.array(String).default([]),\n\tversionNegotiation: z.union([z.const(\"auto\"), z.const(\"legacy\")]).default(\"auto\"),\n"
+    },
+    {
+      "before": "\t\tversionNegotiation: { mode: \"auto\" }\n",
+      "after": "\t\t// DSHA_MCP_VERSION_NEGOTIATION_PROBE_V1：probe 与正式连接采用同一显式模式。\n\t\tversionNegotiation: { mode: config.versionNegotiation === \"legacy\" ? \"legacy\" : \"auto\" }\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-permission-presets/lib/index.js",
+  "sourceSha256": "ef1ce297b4a21ddc33868fe39595c6b46162c3993f5eb6489b63af4286f84872",
+  "patches": [
+    {
+      "before": "return [...Object.keys(this.presets), ...this.autoAdmit === void 0 ? [] : [AUTO_PRESET]];",
+      "after": "return [...Object.keys(this.presets).filter(name => name !== \"guarded-full-access\"), ...this.autoAdmit === void 0 ? [] : [AUTO_PRESET]]; // DSHA_GUARDED_PRESET_READ_COMPAT_ONLY_V1"
+    },
+    {
+      "before": "defaultOptions: Object.keys(this.presets).map((name) => this.optionOf(name)),",
+      "after": "defaultOptions: Object.keys(this.presets).filter(name => name !== \"guarded-full-access\").map((name) => this.optionOf(name)),"
+    }
+  ]
+}

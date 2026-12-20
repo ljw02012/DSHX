@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-settings-account/lib/client.js",
+  "sourceSha256": "b91b311e1964ce0617c94e93696e20810ceaf2d05075674acc1d9e6fa3a57c3b",
+  "packageIntegrity": "sha512-hFeH7A46DBl0r6AMcg3F0wurI+36zzkhBwkHYKBsvYiC0FkPUXFIo7I3bBVY+2eiK3R4fLfjLymMMmmWhKz/sg==",
+  "purpose": "Coalesce only equivalent in-flight profile reads; preserve credential and wire behavior; log bounded non-secret HTTP diagnostics as one string.",
+  "patches": [
+    {
+      "before": "if(value?.status===`failed`)console.error(`[deepseek-account] account read failed`,{field});",
+      "after": "// DSHA_ACCOUNT_CLIENT_DIAGNOSTIC_V1: fixed field survives embedded console forwarding.\nif(value?.status===`failed`)console.error(`[deepseek-account] account read failed `+JSON.stringify({field}));"
+    }
+  ]
+}

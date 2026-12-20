@@ -1,0 +1,32 @@
+{
+  "name": "dshx-mobile",
+  "version": "0.2.0",
+  "description": "DSHX 自写移动端网页适配：圆角抽屉、键盘避让、回车换行、附件与全屏右侧面板",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "cordis": {
+    "entry": "lib/index.js"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

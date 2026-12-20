@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-tool-fs/lib/index.js",
+  "patches": [
+    {
+      "before": "import z from \"@deepseek-ai/schemastery\";",
+      "after": "import { guardIntent } from \"dsha-destructive-policy\"; // DSHA_REQUIRED_POLICY_V1\nimport z from \"@deepseek-ai/schemastery\";"
+    },
+    {
+      "before": "\t\t\tconst intent = await ctx.waterfall(\"fs/write-intent\", target, exec, () => void 0);",
+      "after": "\t\t\tconst intent = await guardIntent(ctx, exec, target, await ctx.waterfall(\"fs/write-intent\", target, exec, () => void 0), \"write\");"
+    },
+    {
+      "before": "\t\t\t\tconst intent = await ctx.waterfall(\"fs/edit-intent\", target, exec, () => void 0);",
+      "after": "\t\t\t\tconst intent = await guardIntent(ctx, exec, target, await ctx.waterfall(\"fs/edit-intent\", target, exec, () => void 0), \"edit\");"
+    },
+    {
+      "before": "\t\t\t\t\tconst intent = await destinationIntent(ctx, exec, target);",
+      "after": "\t\t\t\t\tconst intent = await guardIntent(ctx, exec, target, await destinationIntent(ctx, exec, target), \"write\");"
+    },
+    {
+      "before": "\t\t\t\t\tconst intent = await sourceIntent(ctx, exec, target, \"edit\");",
+      "after": "\t\t\t\t\tconst intent = await guardIntent(ctx, exec, target, await sourceIntent(ctx, exec, target, \"edit\"), \"edit\");"
+    },
+    {
+      "before": "\t\t\t\t\tconst intent = await sourceIntent(ctx, exec, target, \"delete\");",
+      "after": "\t\t\t\t\tconst intent = await guardIntent(ctx, exec, target, await sourceIntent(ctx, exec, target, \"delete\"), \"delete\");"
+    },
+    {
+      "before": "\t\t\t\t\tconst expectedSource = await sourceIntent(ctx, exec, target, \"edit\");",
+      "after": "\t\t\t\t\tconst expectedSource = await guardIntent(ctx, exec, target, await sourceIntent(ctx, exec, target, \"edit\"), \"edit\");"
+    },
+    {
+      "before": "\t\t\t\t\tconst expectedDestination = await destinationIntent(ctx, exec, operation.destination);",
+      "after": "\t\t\t\t\tconst expectedDestination = await guardIntent(ctx, exec, operation.destination, await destinationIntent(ctx, exec, operation.destination), \"write\");"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-tool-skill/lib/index.js",
+  "sourceSha256": "d02a38de65d5837d46355a10297bca080f0bd647e1de4c090c0a457a87730c41",
+  "packageIntegrity": "sha512-c4T/Cs+Vv2goF3RwhrYnSQn8lHA96YW+qdkVS+fLN1UOqyq8Tv3yRRoDovugjteFJi0BNLq/1MrR6DnAhgO8Og==",
+  "patchedSha256": "1559d704d2a90d2872bdb153d4b08ba34aa440c00faa28ed3296ae3d1dc18f79",
+  "purpose": "Show user-only skills in the durable catalog and require explicit one-call approval before model-triggered loading.",
+  "patches": [
+    {
+      "before": "function catalogSourceEntries(skills, descriptionMaxLength) {\n\treturn skills.map((skill) => ({\n\t\tname: skill.name,\n\t\tdescription: catalogDescription(skill.description, descriptionMaxLength)\n\t}));\n}",
+      "after": "function catalogSourceEntries(skills, descriptionMaxLength) {\n\t// DSHA_USER_ONLY_SKILL_APPROVAL_V1: durable catalog records retain approval state.\n\treturn skills.map((skill) => ({\n\t\tname: skill.name,\n\t\tdescription: catalogDescription(skill.description, descriptionMaxLength),\n\t\t...isModelInvocable(skill) ? {} : { requiresApproval: true }\n\t}));\n}"
+    },
+    {
+      "before": "\t\t\tconst summary = (await ctx.skills.list(lookup)).find((skill) => skill.name === args.name && usable(lookup, skill));\n\t\t\tif (!summary || excludedSkills.has(args.name)) throw new SkillError(`skill \"${args.name}\" is unknown or no longer available`, \"SKILL_NOT_FOUND\");\n\t\t\tif (!isModelInvocable(summary)) throw new SkillError(`skill \"${args.name}\" is not available for model invocation`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\tconst skill = await ctx.skills.get(args.name, lookup);\n\t\t\tif (!skill || !usable(lookup, skill)) throw new SkillError(`skill \"${args.name}\" is unknown or no longer available`, \"SKILL_NOT_FOUND\");\n\t\t\tif (!isModelInvocable(skill)) throw new SkillError(`skill \"${args.name}\" is not available for model invocation`, \"SKILL_NOT_MODEL_INVOCABLE\");",
+      "after": "\t\t\tconst summary = (await ctx.skills.list(lookup)).find((skill) => skill.name === args.name && usable(lookup, skill));\n\t\t\tif (!summary || excludedSkills.has(args.name)) throw new SkillError(`skill \"${args.name}\" is unknown or no longer available`, \"SKILL_NOT_FOUND\");\n\t\t\tlet approvalAsked = false;\n\t\t\tif (!isModelInvocable(summary)) {\n\t\t\t\tif (!isUserInvocable(summary)) throw new SkillError(`skill \"${args.name}\" is not available for model invocation`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\t\tconst approval = ctx.get(\"approval\");\n\t\t\t\tif (exec.agent === void 0 || typeof approval?.request !== \"function\") throw new SkillError(`skill \"${args.name}\" requires user approval, but no approval channel is available`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\t\tlet outcome;\n\t\t\t\ttry {\n\t\t\t\t\toutcome = await approval.request({\n\t\t\t\t\t\tagent: exec.agent,\n\t\t\t\t\t\ttoolName: exec.name,\n\t\t\t\t\t\tcallId: exec.callId,\n\t\t\t\t\t\treason: `load user-only skill \"${args.name}\"`,\n\t\t\t\t\t\tdisplayReason: {\n\t\t\t\t\t\t\tzh: `是否允许模型在本次调用中加载仅限用户调用的技能“${args.name}”？`,\n\t\t\t\t\t\t\ten: `Allow the model to load user-only skill \"${args.name}\" for this call?`\n\t\t\t\t\t\t},\n\t\t\t\t\t\tsignal: exec.signal\n\t\t\t\t\t});\n\t\t\t\t} catch {\n\t\t\t\t\tthrow new SkillError(`approval failed for user-only skill \"${args.name}\"`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\t\t}\n\t\t\t\tif (outcome !== \"allowed-once\") {\n\t\t\t\t\tconst reason = outcome === \"rejected\" ? \"user rejected\" : outcome === \"cancelled\" ? \"approval cancelled\" : \"approval unavailable\";\n\t\t\t\t\tthrow new SkillError(`user-only skill \"${args.name}\" was not loaded because ${reason}`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\t\t}\n\t\t\t\tapprovalAsked = true;\n\t\t\t}\n\t\t\tconst skill = await ctx.skills.get(args.name, lookup);\n\t\t\tif (!skill || !usable(lookup, skill)) throw new SkillError(`skill \"${args.name}\" is unknown or no longer available`, \"SKILL_NOT_FOUND\");\n\t\t\tif (!isModelInvocable(skill) && !approvalAsked) throw new SkillError(`skill \"${args.name}\" invocation policy changed; refusing to load it`, \"SKILL_NOT_MODEL_INVOCABLE\");\n\t\t\tif (!isModelInvocable(skill) && !isUserInvocable(skill)) throw new SkillError(`skill \"${args.name}\" is not available for model invocation`, \"SKILL_NOT_MODEL_INVOCABLE\");"
+    },
+    {
+      "before": "\t\tconst skills = snapshot.skills.filter((skill) => isModelInvocable(skill) && !excludedSkills.has(skill.name) && usable(lookup, skill));",
+      "after": "\t\tconst skills = snapshot.skills.filter((skill) => (isModelInvocable(skill) || isUserInvocable(skill)) && !excludedSkills.has(skill.name) && usable(lookup, skill));"
+    },
+    {
+      "before": "function renderCatalogEntries(entries) {\n\treturn entries.map((entry) => `- \\`${entry.name}\\`: ${escapeText(entry.description)}`);\n}",
+      "after": "function renderCatalogEntries(entries) {\n\treturn entries.map((entry) => `- \\`${entry.name}\\`: ${escapeText(entry.description)}${entry.requiresApproval === true ? \" [approval required]\" : \"\"}`);\n}"
+    },
+    {
+      "before": "\tconst canonical = entries.map((entry) => JSON.stringify([entry.name, entry.description])).join(\"\\n\");",
+      "after": "\tconst canonical = entries.map((entry) => JSON.stringify([entry.name, entry.description, entry.requiresApproval === true])).join(\"\\n\");"
+    },
+    {
+      "before": "\t\tconst { name, description } = entry;\n\t\tif (typeof name !== \"string\" || name === \"\" || typeof description !== \"string\") return void 0;\n\t\treadable.push({\n\t\t\tname,\n\t\t\tdescription\n\t\t});",
+      "after": "\t\tconst { name, description } = entry;\n\t\tif (typeof name !== \"string\" || name === \"\" || typeof description !== \"string\"\n\t\t\t|| entry.requiresApproval !== void 0 && typeof entry.requiresApproval !== \"boolean\") return void 0;\n\t\treadable.push({\n\t\t\tname,\n\t\t\tdescription,\n\t\t\trequiresApproval: entry.requiresApproval === true\n\t\t});"
+    }
+  ]
+}

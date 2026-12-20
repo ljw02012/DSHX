@@ -1,0 +1,10 @@
+{
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-conversation/lib/client.js",
+  "patches": [
+    {
+      "before": "const node=this.buildNode(context,target);if(node===null&&previous!==null)throw new Error(`conversation Definition \"${context.kind}\" withdrew materialized target \"${target}\"; return the same key with hidden visibility instead`);context.current.set(target,node);if(node!==null)upserts.push(node)",
+      "after": "const node=this.buildNode(context,target);/* DSHA_CONVERSATION_MATERIALIZED_WITHDRAWAL_V1: a transiently missing source retains its stable node key with hidden visibility. */const retained=node===null&&previous!==null?(previous.visibility === \"hidden\"?previous:{...previous,visibility:\"hidden\"}):node;context.current.set(target,retained);if(retained!==null)upserts.push(retained)"
+    }
+  ]
+}

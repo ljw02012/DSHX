@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-sidebar-right/lib/client.js",
+  "patches": [
+    {
+      "before": "}catch(_invalidLayout){clearSidebarLayout(sessionId);",
+      "after": "\t\t\t} catch (_invalidLayout) {\n\t\t\t\ttry { dshaKeepLayout(sessionId, raw); } catch (_) { return; }\n\t\t\t\tclearSidebarLayout(sessionId);"
+    },
+    {
+      "before": "actions:{open:(d,sessionId)=>{",
+      "after": "\t\t\t\tactions: {\n\t\t\t\t\tdshaRecoverLayout: (d, sessionId) => {\n\t\t\t\t\t\tconst current = d.bySession[sessionId];\n\t\t\t\t\t\tif (current === void 0 || dshaValidSurface(current)) return;\n\t\t\t\t\t\tdshaKeepLayout(sessionId, JSON.stringify(current));\n\t\t\t\t\t\td.bySession = { ...d.bySession, [sessionId]: createSurface() };\n\t\t\t\t\t},\n\t\t\t\t\topen: (d, sessionId) => {"
+    },
+    {
+      "before": "function RightbarSeat({sessionId,width,viewportWidth,canShow,useStore,actions,t,renderSlot,syncPresentation,measureRoom,reportAutoFullscreen,openTab,closeTab,useContextMenu,useContextMenuTarget,useTabTypes,useTabNavigation,occurrence,retainTab,active,useShortcuts,splitPane,toggleFullscreen,useFlash}){",
+      "after": "\t\tfunction RightbarSeat(props) {\n\t\t\treturn react.createElement(DshaLayoutBoundary, {sessionId:props.sessionId, actions:props.actions}, react.createElement(DshaRightbarSeatBody, props));\n\t\t}\n\t\tfunction DshaRightbarSeatBody({ sessionId, width, viewportWidth, canShow, useStore, actions, t, renderSlot, syncPresentation, measureRoom, reportAutoFullscreen, openTab, closeTab, useContextMenu, useContextMenuTarget, useTabTypes, useTabNavigation, occurrence, retainTab, active, useShortcuts, splitPane, toggleFullscreen, useFlash }) {",
+      "prependAsset": "dsha-layout-recovery.js"
+    }
+  ],
+  "sourceSha256": "b4baf455b355797c03b7dd9a42c29d6515500f27f1541e2ad3dd97eaf401de01",
+  "packageIntegrity": "sha512-E9r1cJ767nAoYZmk0BaBzvQqsR9RA6JGARy3zv17VBIkS+l/RM6bRLwi0DYB34xOYYre4yPRmJwh1KbYVGpm0A=="
+}

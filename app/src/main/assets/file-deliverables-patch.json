@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-deliverables/lib/client.js",
+  "sourceSha256": "26ca972fad8cf9c4f5d49d2387e5aeb8ec40faaedf58080c089989ed7847f822",
+  "packageIntegrity": "sha512-L25+faNGqKMEckaAt5bQcJO5M965dYF2zk09tn4NNTXtnVSE2gcfwr4C+M/0uYu/jXxSmsgZbDXqPDd1MRgKiQ==",
+  "patches": [
+    {
+      "before": "renderSlot(`deliverables.file.actions`,{",
+      "after": "renderSlot(`deliverables.file.actions`,{/* DSHA_FILE_DELIVERABLES_RC2_V1: owner coordinates */sessionId,absolutePath:file.path,"
+    },
+    {
+      "before": "renderSlot(`deliverables.review.file.actions`,{",
+      "after": "renderSlot(`deliverables.review.file.actions`,{/* DSHA_FILE_DELIVERABLES_RC2_V1: owner coordinates */sessionId,absolutePath:file.path,"
+    },
+    {
+      "before": "host!==null&&host!==`error`&&!host.available&&(0,react_jsx_runtime.jsx)(`span`,{",
+      "after": "host!==null&&host!==`error`&&!host.available&&typeof window.DSHA?.downloadArtifact!==`function`&&(0,react_jsx_runtime.jsx)(`span`,{"
+    },
+    {
+      "before": "host===`error`&&(0,react_jsx_runtime.jsxs)(`div`,{",
+      "after": "host===`error`&&typeof window.DSHA?.downloadArtifact!==`function`&&(0,react_jsx_runtime.jsxs)(`div`,{"
+    }
+  ]
+}

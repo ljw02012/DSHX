@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DSHX quick actions: a Material 3 bottom sheet with workbench-first grouping. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/quick_actions_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#66000000"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/quick_actions_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_shell_sheet"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_sheet_handle" />
+
+        <TextView
+            android:id="@+id/quick_actions_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:includeFontPadding="false"
+            android:textColor="@color/shell_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/quick_actions_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:includeFontPadding="false"
+            android:textColor="@color/shell_text_muted"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/quick_actions_section_workbench"
+            style="@style/ShellSectionLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:id="@+id/quick_action_environment"
+            style="@style/ShellQuickActionRow">
+
+            <ImageView
+                style="@style/ShellQuickActionIcon"
+                android:src="@drawable/ic_ui2_box"
+                app:tint="@color/shell_accent" />
+
+            <TextView
+                android:id="@+id/quick_action_environment_label"
+                style="@style/ShellQuickActionLabel" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/quick_action_divider_environment"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/shell_line" />
+
+        <LinearLayout
+            android:id="@+id/quick_action_address"
+            style="@style/ShellQuickActionRow">
+
+            <ImageView
+                style="@style/ShellQuickActionIcon"
+                android:src="@drawable/ic_ui_link"
+                app:tint="@color/shell_accent" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="13dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/quick_action_address_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/shell_text"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/quick_action_address_sub"
+                    style="@style/ShellQuickActionSub" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/quick_action_divider_about"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/shell_line" />
+
+        <TextView
+            android:id="@+id/quick_actions_section_dshx"
+            style="@style/ShellSectionLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:id="@+id/quick_action_downloads"
+            style="@style/ShellQuickActionRow">
+
+            <ImageView
+                style="@style/ShellQuickActionIcon"
+                android:src="@drawable/ic_ui_downloads"
+                app:tint="@color/shell_accent" />
+
+            <TextView
+                android:id="@+id/quick_action_downloads_label"
+                style="@style/ShellQuickActionLabel" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/quick_action_divider_downloads"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/shell_line" />
+
+        <LinearLayout
+            android:id="@+id/quick_action_about"
+            style="@style/ShellQuickActionRow">
+
+            <ImageView
+                style="@style/ShellQuickActionIcon"
+                android:src="@drawable/ic_about"
+                app:tint="@color/shell_accent" />
+
+            <TextView
+                android:id="@+id/quick_action_about_label"
+                style="@style/ShellQuickActionLabel" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

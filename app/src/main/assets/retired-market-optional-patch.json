@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-official-bundles/lib/index.js",
+  "sourceSha256": "b2e24f93a3b30f88cab11e77310c938b9d78cece253090b21c6d37fe6dd6afb1",
+  "patches": [
+    {
+      "before": "\t\"@deepseek-ai/dsh-experimental-liveshare\",\n\t\"@deepseek-ai/dsh-experimental-plugin-market-bundle\",\n",
+      "after": "\t\"@deepseek-ai/dsh-experimental-liveshare\",\n\t// DSHA_RETIRED_MARKET_OPTIONAL_V1: this installation does not offer the retired market bundle.\n"
+    }
+  ]
+}

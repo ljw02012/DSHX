@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Phone portrait: standard Material 3 NavigationBar with labels.
+  Tablets (sw600dp) use the left rail and hide bottom_nav.
+-->
+<resources>
+    <!-- Material NavigationBarView: 1 = labeled selected/all labels visible -->
+    <integer name="shell_nav_label_visibility">1</integer>
+    <dimen name="shell_nav_height">80dp</dimen>
+    <dimen name="shell_nav_item_padding_top">12dp</dimen>
+    <dimen name="shell_nav_item_padding_bottom">12dp</dimen>
+    <dimen name="shell_page_bottom">112dp</dimen>
+    <dimen name="shell_nav_clearance">96dp</dimen>
+</resources>

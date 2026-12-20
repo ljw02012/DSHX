@@ -1,0 +1,7 @@
+# DSHX 0.3.1-20261220.1246-dsh0.3.0-rc.4 / build361
+
+- Rebrand: application name, About page, notifications, UI copy and docs now say **DSHX**; package `dsh.android.client` and the local test signature are kept so earlier test builds can be updated in place. Redrawn launcher icon (deep-blue gradient, cyan X, gold core) with matching adaptive icon and five density sets.
+- Fixed stuck first-run saving: when the Host settings save takes over 5 seconds, the welcome notice closes in “this visit only” mode while the background write continues; if it persists later the notice stays hidden on the next launch, instead of remaining stuck on disabled “Saving…”.
+- Update feature overhaul: feed moved to the DSHX GitHub `update-feed.json`, with 5s connect / 8s read timeouts, a 12-second delayed startup check, and a `DSHX/...` User-Agent; the About page QQ group entry became GitHub repository / Issues. The repository is currently the placeholder `DSHX-APP/DSHX` and must be replaced with the real fork and feed before release.
+- Startup tuning: the startup update request is delayed so network timeouts no longer compete with first paint. First install still extracts and verifies the offline environment and the DSH 0.3.0-rc.4 runtime once (about 617MB unpacked); later launches skip that stage.
+- Version: versionCode 361 / `0.3.1-20261220.1246-dsh0.3.0-rc.4`. **Not verified / not accepted**: device overwrite upgrade and the full unit suite were not run; the local test signature is not an official release.

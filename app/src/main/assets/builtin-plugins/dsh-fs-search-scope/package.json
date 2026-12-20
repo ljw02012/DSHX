@@ -1,0 +1,22 @@
+{
+  "name": "dsh-fs-search-scope",
+  "description": "DSHX builtin fix plugin: the glob tool skips nested git worktrees (.agents/worktrees and linked worktrees inside the search root) unless path points into one. Reuses upstream dsh-tool-fs-search for parsing, ripgrep and results, and keeps DSHX required policy checks. Temporary until upstream glob prunes nested worktrees",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-tool-fs-search": "^0.3.0-rc.2"
+  },
+  "license": "MIT"
+}

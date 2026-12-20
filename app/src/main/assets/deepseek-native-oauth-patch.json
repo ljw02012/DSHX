@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-settings-account/lib/client.js",
+  "sourceSha256": "b91b311e1964ce0617c94e93696e20810ceaf2d05075674acc1d9e6fa3a57c3b",
+  "packageIntegrity": "sha512-hFeH7A46DBl0r6AMcg3F0wurI+36zzkhBwkHYKBsvYiC0FkPUXFIo7I3bBVY+2eiK3R4fLfjLymMMmmWhKz/sg==",
+  "purpose": "Keep the native authenticated DSH page alive while the host opens the exact DeepSeek authorization endpoint; preserve the official ordinary-browser popup and all state/PKCE/account protocol behavior.",
+  "patches": [
+    {
+      "before": "begin(){this.dispose();this.popup=window.open(`about:blank`,`_blank`);if(this.popup)this.popup.opener=null}",
+      "after": "\t\t\tbegin() {\n\t\t\t\tthis.dispose();\n\t\t\t\t// DSHA_NATIVE_OAUTH_NAVIGATION_V1: the native host consumes only the fixed\n\t\t\t\t// Platform authorize navigation, leaving this authenticated page alive.\n\t\t\t\t// No blank window is created: embedded engines cannot retain the Web\n\t\t\t\t// popup that the plain browser path preopens during the original click.\n\t\t\t\tif (globalThis.__DSHA_NATIVE_PLUGINS__ === true || globalThis.__DSHA_NATIVE_OAUTH__ === true) {\n\t\t\t\t\tconst popup = {\n\t\t\t\t\t\tclosed: false,\n\t\t\t\t\t\tclose() { this.closed = true; },\n\t\t\t\t\t\tlocation: { replace(url) { if (popup.closed) return; popup.closed = true; const bridge = globalThis.DshxNativeBridge; if (bridge && typeof bridge.openExternal === \"function\") { try { if (bridge.openExternal(url)) return; } catch (_) {} } window.location.assign(url); } }\n\t\t\t\t\t};\n\t\t\t\t\tthis.popup = popup;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tthis.popup = window.open(\"about:blank\", \"_blank\");\n\t\t\t\tif (this.popup) this.popup.opener = null;\n\t\t\t}"
+    }
+  ]
+}

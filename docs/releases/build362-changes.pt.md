@@ -1,0 +1,8 @@
+# DSHX 0.3.2-20261220.1335-dsh0.3.0-rc.4 / build362
+
+- Fluxo de login corrigido: a ponte nativa do WebView transforma o popup `window.open('about:blank')` em objeto adiado e entrega a URL de autorização ao navegador do sistema; copiar links de login/conexão remota usa a área de transferência nativa com aviso “Copiado”.
+- Limpeza de acessibilidade e nomes antigos: `DSH-A-Su` na lista/descrição de acessibilidade virou `DSHX controle de tela`, removendo nomes antigos de permissões, identidade e recursos traduzidos.
+- **Pacote renomeado para `com.dshx.android` independente**: não compartilha mais `dsh.android.client` com o DSHA original, podendo coexistir com ele e com o build361 anterior (dois ícones DSHX podem aparecer). A instalação nova refaz a configuração fria uma vez e não migra dados do build361; exporte backup no antigo e restaure no novo. O modelo update-feed foi atualizado.
+- UI MD3 Expressive: acento índigo com fundo lavanda suave, gradiente, cartões de 28–30dp, botões em pílula, diálogos de 32dp, navegação flutuante mais alta com indicador tonal, títulos maiores/mais fortes e linhas mais espaçadas; o Web UI recebe tokens de raio MD3E e variáveis índigo/periwinkle para claro e escuro.
+- Desempenho e estabilidade: verificações de atualização são ignoradas durante manutenção/instalação fria para evitar disputa com a primeira renderização e extração; mantém timeouts de 5s/8s e atualização local de runtime da mesma base.
+- Versão: versionCode 362 / `0.3.2-20261220.1335-dsh0.3.0-rc.4`. **Não verificado / não aceito**: instalação em dispositivo (incluindo backup/restauração entre pacotes e retorno OAuth) e suíte completa não foram executadas; assinatura local de teste não é oficial.

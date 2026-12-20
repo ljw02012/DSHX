@@ -1,0 +1,7 @@
+# DSHA 0.3.0-20261216.0755-dsh0.3.0-rc.2 / build359
+
+- DSH inclusum ab 0.2.2-rc.1 ad 0.3.0-rc.2 sublatum; 61 placita activa temporis executionis et placita specialized ad rc.2 iterum defixa, host manifest 255 rerum.
+- Ambitus Node fixus: Node 24.22.3 clausum, cum portis ambitus Node, dispositione installationis, signo praeparationis et porta digesti byteorum fontis APK.
+- Accommodatio rc.2: authentica pontis, admissio WebServer, nuntii munerum, status-overlay, launch-target, fs-search-scope, conversation-stop, profile-settings, RuntimeTrial etc.; additamenta inclusa et mcp-version-negotiation accommodata; novum placitum user-only skill approval.
+- Contractus scriptionis retrorsum optionum LAN in prima praeparatione ambitus emendatus: `RuntimeTools` nunc solum `0.3.0-rc.2` inclusum accipit et omnes quinque ancoras contractus requirit; `DshVersionPolicy` iam rc.2 agnoscit, errores `LAN_SETTINGS_VERSION` propter versionem vel ancoras discrepantes evitans.
+- **Non probatum / non acceptum; prae-emissio signata experimenti localis**: plena probatio archivi ambitus rc.2 veri et instrumentorum experimenti, compatibilitas datorum inter versiones et recuperatio vetus adhuc imperfecta est; APK localiter constructum est, sed `verifyWebLanguages` praetermissum est quia in quattuor linguis textus rc.2 desunt, et acceptio in instrumento adhuc pendet. Haec sarcina non est editio officialis neque plenam acceptionem transiit.

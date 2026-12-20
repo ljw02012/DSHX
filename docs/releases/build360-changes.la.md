@@ -1,0 +1,8 @@
+# DSHA 0.3.0-20261220.1043-dsh0.3.0-rc.4 / build360
+
+- DSH inclusum ab `0.3.0-rc.2` ad `0.3.0-rc.4` sublatum: omnes 131 dependentiae `tools/dsh-runtime` et `package-lock.json` congrue factae; 61 placita activa temporis executionis et placita specialia versionem et `packageIntegrity` ad rc.4 renovata, et `dsh-runtime.bin` iterum constructum (207 711 884 B, SHA-256 `4c6f3fe4…`).
+- Contractus versionis congruens: `Constants.DSH_VERSION`, `DshVersionPolicy` (rc.4 gradu quinto), contractus optionum LAN `RuntimeTools`, `lan-settings-upstream-contract.json`, `runtime-descriptor.json` (rc.2 in dataRead additum, runtimeId `5c0879c4…`) et `managed-package-proofs.json`.
+- Compatibilitas datorum: moduli principales legendi repostorii, sessionum et optionum in rc.2 et rc.4 per bytes identici sunt; solum lectio anterior `dsh-0.3.0-rc.2` declaratur, sine versionibus vetustioribus aut reditu.
+- Versio et documenta: `versionCode 360` / `0.3.0-20261220.1043-dsh0.3.0-rc.4`; README, BUILD, AGENTS, CHANGELOG et notae decem linguarum renovatae.
+- **Non probatum / non acceptum**: archivum temporis executionis Linux arm64, probationes administrativae et descriptor localiter probata sunt; Gradle/JUnit, probationes host plenae, renovatio in instrumento et recuperatio vetus non acta sunt. Fasciculus `fixed-inputs-20261105e` adhuc tempus executionis vetus continet et ante emissionem CI cum novo `dsh-runtime.bin` reconstruendus et mittendus est.
+- **Constructio localis**: constructio Gradle `assembleStandardRelease` sine signatura localiter perfecta est, deinde signatura v1/v2/v3 testimonio locali, zipalign 16KB et probatio bonorum APK (sarcina `dsh.android.client`, versionCode 360); renovatio in instrumento et probatio unitaria plena nondum actae sunt.

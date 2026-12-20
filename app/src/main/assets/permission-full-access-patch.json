@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "dshVersion": "0.3.0-rc.4",
+  "module": "@deepseek-ai/dsh-client-ui-permission-presets/lib/client.js",
+  "patches": [
+    {
+      "before": "`remote.permissionPresets`,`remote.settings`",
+      "after": "`remote.permissionPresets`,`remote.session`,`remote.settings`"
+    },
+    {
+      "before": "const submit=async(sessionId,preset)=>{const live=sessions.binding(sessionId)?.session;if(live===void 0)throw new Error(`this session is not materialized yet`);const result=await live.command(`/permission ${preset}`);if(!result.ok)throw new Error(`permission switch failed: ${result.error.code}: ${result.error.message}`);if(!result.value.matched)throw new Error(`the host offers no /permission command`);return true};",
+      "after": "\t\t\tconst dshaPermission = createDshaPermissionSubmit(ctx, ctx.configForms.describe());\n\t\t\tctx.effect(() => () => dshaPermission.dispose(), \"dsha-current-default-permission\");\n\t\t\tconst submit = (sessionId, preset) => dshaPermission.submit(sessionId, preset);",
+      "prependAsset": "web-integration/permission-full-access.js"
+    },
+    {
+      "before": "const[pick,setPick]=(0,react.useState)(null);",
+      "after": "\t\t\tconst [pick, setPick] = (0, react.useState)(null);\n\t\t\tconst [dshaPermissionError, setDshaPermissionError] = (0, react.useState)(null);"
+    },
+    {
+      "before": "const submit=(0,react.useCallback)(id=>{setPick(id);select(id).catch(()=>false).then(()=>{setPick(null)})},[select]);",
+      "after": "const submit=(0,react.useCallback)(id=>{setPick(id);setDshaPermissionError(null);select(id).catch(error=>{setDshaPermissionError(error instanceof Error?error.message:\"权限设置未完成，请核对后重新选择。\")}).finally(()=>{setPick(null)})},[select]);"
+    },
+    {
+      "before": "if(id===selection.currentValue)return;",
+      "after": "if(id===selection.currentValue){if(id===\"danger-full-access\")submit(id);return;}"
+    },
+    {
+      "before": "onConfirm:confirmSelection})]})}",
+      "after": "onConfirm:confirmSelection}),dshaPermissionError!==null&&(0,react_jsx_runtime.jsx)(\"span\",{role:\"alert\",\"data-dsha-permission-error\": true,style:{fontSize:12,maxWidth:300,whiteSpace:\"normal\"},children:dshaPermissionError})]})}"
+    },
+    {
+      "before": "\"preset.fullAccess\":`完全权限`,\"confirm.title\":`确认启用完全权限？`,\"confirm.description\":`启用完全权限后，新会话将减少确认步骤，并且可以直接执行更多操作，包括敏感操作、文件修改或外部命令。仅建议在你信任后续任务时使用。`,",
+      "after": "\"preset.fullAccess\": \"完全访问\",\n\t\t\t\"confirm.title\": \"确认启用完全访问？\",\n\t\t\t\"confirm.description\": \"此设置用于之后新建的会话。完全访问不再逐次请求 DSH 工具审批；Android 和设备系统授权仍单独处理。\","
+    },
+    {
+      "before": "\"preset.fullAccess\":`完全权限`,\"confirm.title\":`确认启用完全权限？`,\"confirm.description\":`启用完全权限后，智能体将减少确认步骤，并且可以直接执行更多操作，包括敏感操作、文件修改或外部命令。仅建议在你信任当前任务时使用。`,",
+      "after": "\"preset.fullAccess\": \"完全访问\",\n\t\t\t\"confirm.title\": \"确认启用完全访问？\",\n\t\t\t\"confirm.description\": \"本次选择同时应用于当前会话和之后新建的会话；其他已有会话不变。完全访问不再逐次请求 DSH 工具审批；Android 和设备系统授权仍单独处理。\","
+    },
+    {
+      "before": "\"confirm.cancel\":`取消`,\"confirm.enable\":`启用完全权限`};",
+      "after": "\"confirm.cancel\": \"取消\",\n\t\t\t\"confirm.enable\": \"启用完全访问\"\n\t\t};"
+    },
+    {
+      "before": "\"confirm.cancel\":`取消`,\"confirm.enable\":`启用完全权限`,\"auto.label\"",
+      "after": "\"confirm.cancel\": \"取消\",\n\t\t\t\"confirm.enable\": \"启用完全访问\",\n\t\t\t\"auto.label\""
+    },
+    {
+      "before": "\"confirm.description\":`Full access reduces confirmation steps and lets the agent perform more actions directly, including sensitive operations, file changes, or external commands. Only use it when you trust the current task.`,",
+      "after": "\"confirm.description\": \"Apply Full access to this session and the default for new sessions; other existing sessions stay unchanged. DSH tool approval prompts are disabled. Android and device system permissions remain separate.\","
+    },
+    {
+      "before": "const zh={",
+      "after": "const zh = {\n\t\t\t\"preset.retired\": \"历史权限配置\","
+    },
+    {
+      "before": "const en={",
+      "after": "const en = {\n\t\t\t\"preset.retired\": \"Legacy permission settings\","
+    },
+    {
+      "before": "const accessZh={",
+      "after": "const accessZh = {\n\t\t\t\"preset.retired\": \"历史权限配置\","
+    },
+    {
+      "before": "const accessEn={",
+      "after": "const accessEn = {\n\t\t\t\"preset.retired\": \"Legacy permission settings\","
+    },
+    {
+      "before": "function displayPermissionPreset(value,name,t){",
+      "after": "function displayPermissionPreset(value,name,t){if(value===\"guarded-full-access\")return t?.(\"preset.retired\")??\"Legacy permission settings\";"
+    },
+    {
+      "before": "if(!options.some(option=>option.id===currentValue))throw new Error(`permission catalog does not advertise its current default`);",
+      "after": "if(currentValue!==\"guarded-full-access\"&&!options.some(option=>option.id===currentValue))throw new Error(`permission catalog does not advertise its current default`);"
+    },
+    {
+      "before": "const label=selected!==void 0?optionLabel(selected):busy?t(`loading`):t(`unavailable`);",
+      "after": "const label=state.currentValue===\"guarded-full-access\"?t(\"preset.retired\"):selected!==void 0?optionLabel(selected):busy?t(\"loading\"):t(\"unavailable\");"
+    },
+    {
+      "before": "async select(preset){const state=this.store.getSnapshot();",
+      "after": "async select(preset){if(preset===\"guarded-full-access\"){this.fail(new Error(\"历史权限配置仅兼容读取，不再提供新选择。\"));return;}const state=this.store.getSnapshot();"
+    }
+  ],
+  "sourceSha256": "95969e6f447b45d0254f04fc30204bee85a79dee15a258ef48783c3a0a7b998a",
+  "packageIntegrity": "sha512-NCipz+Ou/qgOyElfVhN/HxMHp0hppIakXyo7p8N2eFcsNARNX+jfndIBwtsrxI67im869nb861koEs/GGQpZtw=="
+}

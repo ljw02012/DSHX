@@ -1,0 +1,7 @@
+# DSHX 0.3.1-20261220.1246-dsh0.3.0-rc.4 / build361
+
+- Nomen mutatum: nomen applicationis, pagina De, notificationes, textus interfaciei et documenta nunc **DSHX** dicuntur; nomen fasciculi `dsh.android.client` et signatura localis experimenti retinentur ut priores sarcinae experimenti renovari possint. Icon novum depictum est (gradatio caerulea obscura, X cyan, centrum aureum), cum icone adaptivo et quinque densitatibus.
+- Defectus primae servationis emendatus: si servatio optionum Host ultra quinque secunda durat, nuntius salutationis clauditur modo «hac vice tantum» dum scriptura in fundo pergit; si postea servatur, proximo initio non apparet, neque in «Servatur…» inactivum haeret.
+- Functio renovationis mutata: fons renovationis ad `update-feed.json` in GitHub DSHX translatus est, cum temporibus 5 s connectendi et 8 s legendi, probatione initio post 12 s dilata, et User-Agent `DSHX/...`; nexus QQ in pagina De in repositorium GitHub / Issues mutatus est. Repositorium nunc est locus `DSHX-APP/DSHX`, ante emissionem cum fork vero et feed replendum.
+- Initium expeditum: petitio renovationis retis in initio dilata est ne tempora cum prima pictura certent. Prima installatio semel tantum ambitum offline et temporis executionis DSH 0.3.0-rc.4 (circa 617MB explicata) extrahit et probat; initia posteriora hoc gradum omittunt.
+- Versio: versionCode 361 / `0.3.1-20261220.1246-dsh0.3.0-rc.4`. **Non probatum / non acceptum**: renovatio in instrumento et probatio unitaria plena non actae sunt; signatura localis experimenti non est editio officialis.
